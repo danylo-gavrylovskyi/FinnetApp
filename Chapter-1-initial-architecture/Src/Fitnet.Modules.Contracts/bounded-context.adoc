@@ -1,0 +1,17 @@
+= Contracts Module
+
+== Responsibilities
+Main responsibility of this module is to manage legal part and lifecycle of gym membership contracts
+
+Prepare: We validate whether customer satisfies our rules(his age and height are alright) and creating a draft contract
+Signing: Here we create contract and set the time it was signed
+Lifecycle: Also we track the contract duration and expiration dates
+
+== Out of Scope
+- It doesnt generate the actual gym passes (this is handled by the Passes module)
+- It does not handle any monthly payments or invoices for the membership
+
+== Data Ownership
+- Contract ID
+- Reference to Customer ID
+- Contract Dates (PreparedAt, SignedAt, ExpiringAt, Duration)

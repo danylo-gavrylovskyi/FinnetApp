@@ -1,0 +1,16 @@
+= Microservice Extraction Plan
+
+== What would be the API of this module?
+- POST /api/contracts - validates business rules and prepares a new contract
+- PATCH /api/contracts/{id} - signs a prepared contract
+- GET /api/contracts/{id} - retrieves contract details and status (needs to be added later)
+
+== What data would it own?
+Pretty the same as i said in previous file
+- It owns Contract entity
+- Data fields: Id, CustomerId(reference), PreparedAt, SignedAt, ExpiringAt, Duration
+
+== How would other modules talk to it?
+- Our module is exposed using IContractsService which is facade
+- This module also have event so other modules can subscribe to this message
+- And for example frontend can use our http api of course
