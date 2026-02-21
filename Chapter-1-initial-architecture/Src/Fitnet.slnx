@@ -1,4 +1,11 @@
 ﻿<Solution>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Contracts/">
+    <Project Path="Fitnet.Modules.Contracts\Fitnet.Modules.Contracts.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared.Common\Shared.Common.csproj" Type="Classic C#" />
+  </Folder>
   <Project Path="Fitnet.AppHost/Fitnet.AppHost.csproj" />
   <Project Path="Fitnet.ArchitectureTests\Fitnet.ArchitectureTests.csproj" Type="C#" />
   <Project Path="Fitnet.IntegrationTests\Fitnet.IntegrationTests.csproj" Type="C#" />
