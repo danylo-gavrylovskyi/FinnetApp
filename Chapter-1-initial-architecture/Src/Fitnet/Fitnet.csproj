@@ -12,6 +12,7 @@
         <PackageReference Include="MediatR" Version="12.5.0" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.1" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.1" />
         <PackageReference Include="Microsoft.OpenApi" Version="2.3.0" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
@@ -32,6 +33,10 @@
       <Content Include="..\..\Docs\Contracts\Api\Contracts.http">
         <Link>Contracts.http</Link>
       </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Fitnet.Modules.Contracts\Fitnet.Modules.Contracts.csproj" />
     </ItemGroup>
   
 </Project>

@@ -3,7 +3,8 @@ using EvolutionaryArchitecture.Fitnet.Common.Documentation;
 using EvolutionaryArchitecture.Fitnet.Common.ErrorHandling;
 using EvolutionaryArchitecture.Fitnet.Common.Events.EventBus;
 using EvolutionaryArchitecture.Fitnet.Common.Validation.Requests;
-using EvolutionaryArchitecture.Fitnet.Contracts;
+using EvolutionaryArchitecture.Fitnet.Modules.Contracts.Infrastructure;
+using EvolutionaryArchitecture.Fitnet.Modules.Contracts.Presentation;
 using EvolutionaryArchitecture.Fitnet.Offers;
 using EvolutionaryArchitecture.Fitnet.Passes;
 using EvolutionaryArchitecture.Fitnet.Reports;
@@ -19,7 +20,7 @@ builder.Services.AddRequestsValidations();
 builder.Services.AddClock();
 
 builder.Services.AddPasses(builder.Configuration);
-builder.Services.AddContracts(builder.Configuration);
+builder.Services.AddContractsModule(builder.Configuration);
 builder.Services.AddOffers(builder.Configuration);
 builder.Services.AddReports(builder.Configuration);
 
@@ -33,7 +34,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseApiDocumentation();
 app.UsePasses();
-app.UseContracts();
+app.UseContractsModule();
 app.UseReports();
 app.UseOffers();
 

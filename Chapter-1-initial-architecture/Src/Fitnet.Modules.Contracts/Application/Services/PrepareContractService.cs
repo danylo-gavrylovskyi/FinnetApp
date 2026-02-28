@@ -1,4 +1,4 @@
-﻿namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Application.Services;
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Application.Services;
 
 using Domain;
 using Interfaces.Repositories;

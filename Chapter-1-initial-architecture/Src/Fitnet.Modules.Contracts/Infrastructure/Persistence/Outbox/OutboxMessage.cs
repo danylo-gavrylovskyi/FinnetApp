@@ -1,0 +1,10 @@
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Infrastructure.Persistence.Outbox;
+
+internal sealed class OutboxMessage
+{
+    public Guid Id { get; init; }
+    public string Type { get; init; } = string.Empty;
+    public string Payload { get; init; } = string.Empty;
+    public DateTimeOffset CreatedAt { get; init; }
+    public DateTimeOffset? ProcessedAt { get; set; }
+}

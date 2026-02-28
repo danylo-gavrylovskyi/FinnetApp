@@ -1,7 +1,6 @@
-namespace EvolutionaryArchitecture.Fitnet.Contracts.SignContract;
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Presentation.SignContract;
 
 using FluentValidation;
-using Modules.Contracts.Presentation;
 
 internal sealed class SignContractRequestValidator : AbstractValidator<SignContractRequest>
 {
