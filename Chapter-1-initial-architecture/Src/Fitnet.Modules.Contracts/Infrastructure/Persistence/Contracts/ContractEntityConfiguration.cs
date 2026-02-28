@@ -1,4 +1,4 @@
-namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Infrastructure.Persistence;
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Infrastructure.Persistence.Contracts;
 
 using Domain;
 using Microsoft.EntityFrameworkCore;

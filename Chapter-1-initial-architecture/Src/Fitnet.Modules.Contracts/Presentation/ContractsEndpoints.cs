@@ -1,10 +1,12 @@
 namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Presentation;
 
 using Microsoft.AspNetCore.Routing;
+using PrepareContract;
+using SignContract;
 
-internal static class ContractsEndpoints
+public static class ContractsEndpoints
 {
-    internal static void MapContracts(this IEndpointRouteBuilder app)
+    public static void MapContracts(this IEndpointRouteBuilder app)
     {
         app.MapPrepareContract();
         app.MapSignContract();

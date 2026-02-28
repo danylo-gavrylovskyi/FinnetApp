@@ -1,11 +1,14 @@
-﻿namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Application.Services;
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Application.Services;
 
-using Events;
+using System.Text.Json;
 using Interfaces.Repositories;
 using EvolutionaryArchitecture.Fitnet.Modules.Contracts.Application.Interfaces.Services;
-using EvolutionaryArchitecture.Shared.Common.Events.EventBus;
 
-internal sealed class SignContractService(IContractsRepository repository, IEventBus eventBus, TimeProvider timeProvider): ISignContractService
+internal sealed class SignContractService(
+    IContractsRepository repository,
+    IOutboxWriter outboxWriter,
+    ISagaStateRepository sagaStateRepository,
+    TimeProvider timeProvider) : ISignContractService
 {
     public async Task SignAsync(Guid id, DateTimeOffset signedAt, CancellationToken cancellationToken)
     {
@@ -18,14 +21,19 @@ internal sealed class SignContractService(IContractsRepository repository, IEven
 
         var dateNow = timeProvider.GetUtcNow();
         contract.Sign(signedAt, dateNow);
-        await repository.CommitAsync(cancellationToken);
 
-        var @event = ContractSignedEvent.Create(
-            contract.Id,
-            contract.CustomerId,
-            contract.SignedAt!.Value,
-            contract.ExpiringAt!.Value,
-            timeProvider.GetUtcNow());
-        await eventBus.PublishAsync(@event, cancellationToken);
+        var payload = JsonSerializer.Serialize(new
+        {
+            @event = "ContractSigned",
+            contractId = contract.Id,
+            customerId = contract.CustomerId,
+            signedAt = contract.SignedAt,
+            expiringAt = contract.ExpiringAt
+        });
+
+        await outboxWriter.AddAsync("ContractSigned", payload, cancellationToken);
+        await sagaStateRepository.CreateAsync(contract.Id, cancellationToken);
+
+        await repository.CommitAsync(cancellationToken);
     }
 }

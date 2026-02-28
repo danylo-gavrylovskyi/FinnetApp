@@ -1,4 +1,4 @@
-namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Presentation;
+namespace EvolutionaryArchitecture.Fitnet.Modules.Contracts.Presentation.PrepareContract;
 
 using FluentValidation;
 
